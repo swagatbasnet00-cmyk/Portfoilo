@@ -1,0 +1,219 @@
+/* ===== CUSTOM CSS STYLES ===== */
+/* This file demonstrates my CSS skills separately from Bootstrap */
+
+/* Global Styles */
+body {
+    scroll-behavior: smooth;
+    padding-top: 70px; /* Prevents content from hiding under fixed navbar */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Section Styling */
+.section-highlight {
+    background-color: #f8f9fa;
+    padding: 2rem 0;
+    border-radius: 0.5rem;
+    border-left: 5px solid #0d6efd;
+    transition: all 0.3s ease;
+}
+
+.section-highlight:hover {
+    box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.15);
+}
+
+/* Card Animations */
+.card-demo {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card-demo:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0.5rem 1rem rgba(0,0,0,.15);
+}
+
+/* Custom CSS Card - demonstrates pure CSS styling */
+.custom-css-card {
+    border: 3px solid #0d6efd !important;
+    border-radius: 20px !important;
+    padding: 5px;
+    background: linear-gradient(135deg, #f0f8ff 0%, #e6f2ff 100%);
+    box-shadow: 12px 12px 8px rgba(0, 100, 200, 0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.custom-css-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.1) 50%,
+        transparent 70%
+    );
+    transform: rotate(45deg);
+    animation: shine 3s infinite;
+}
+
+@keyframes shine {
+    0% {
+        transform: translateX(-100%) rotate(45deg);
+    }
+    20%, 100% {
+        transform: translateX(100%) rotate(45deg);
+    }
+}
+
+.custom-css-card:hover {
+    transform: rotate(0.5deg) scale(1.02);
+    box-shadow: 15px 15px 10px rgba(13, 110, 253, 0.3);
+}
+
+/* Code Snippet Styling */
+.code-snippet {
+    background-color: #1e1e1e;
+    color: #d4d4d4;
+    border-left: 5px solid #0d6efd;
+    padding: 1.2rem;
+    font-family: 'Courier New', Courier, monospace;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+.code-snippet strong {
+    color: #569cd6;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+/* Footer Styling */
+.footer {
+    background: linear-gradient(135deg, #1a1e21 0%, #212529 100%);
+    color: white;
+    padding: 2.5rem 0;
+    margin-top: 4rem;
+    border-top: 3px solid #0d6efd;
+}
+
+/* Responsive Design with Media Queries */
+@media (max-width: 768px) {
+    .display-4 {
+        font-size: 2.2rem;
+    }
+    
+    .section-highlight {
+        padding: 1.5rem 1rem;
+    }
+    
+    .code-snippet {
+        font-size: 0.85rem;
+        white-space: normal;
+        word-wrap: break-word;
+    }
+}
+
+@media (max-width: 576px) {
+    body {
+        padding-top: 60px;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+    
+    .lead {
+        font-size: 1rem;
+    }
+}
+
+/* Custom Badge Styling */
+.badge {
+    font-size: 0.9rem;
+    padding: 0.5rem 0.7rem;
+}
+
+/* Link Hover Effects */
+.navbar-nav .nav-link {
+    position: relative;
+    transition: color 0.3s;
+}
+
+.navbar-nav .nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 50%;
+    background-color: #0d6efd;
+    transition: all 0.3s;
+    transform: translateX(-50%);
+}
+
+.navbar-nav .nav-link:hover::after {
+    width: 80%;
+}
+
+/* Custom Button Style (extends Bootstrap) */
+.btn-custom {
+    background: linear-gradient(135deg, #0d6efd, #0b5ed7);
+    border: none;
+    color: white;
+    padding: 0.5rem 1.5rem;
+    border-radius: 25px;
+    transition: all 0.3s;
+}
+
+.btn-custom:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(13, 110, 253, 0.4);
+}
+
+/* List Group Customization */
+.list-group-item {
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.list-group-item:hover {
+    background-color: #f0f8ff;
+    transform: translateX(5px);
+}
+
+/* Animation for JavaScript section */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+section {
+    animation: fadeIn 0.8s ease-out;
+}
+
+/* Print Styles - demonstrates CSS media types */
+@media print {
+    .navbar, .footer, .btn {
+        display: none !important;
+    }
+    
+    body {
+        padding-top: 0;
+    }
+    
+    .section-highlight {
+        border: 1px solid #000;
+        background: #fff;
+    }
+}
